@@ -21,9 +21,19 @@ public:
 
     ~Board() = default;
 
-    [[nodiscard]]bool is_out_of_range(const class Snake&) const;
+    [[nodiscard]]
+    bool is_out_of_range(const class Snake&) const;
 
-    void spaw_fruit(const class Snake&);
+    void spawn_fruit(const class Snake&);
+
+    [[nodiscard]]
+    int get_height() const;
+
+    [[nodiscard]]
+    int get_width() const;
+
+    [[nodiscard]]
+    struct Position get_fruit() const;
 };
 
 

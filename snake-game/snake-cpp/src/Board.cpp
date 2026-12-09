@@ -17,7 +17,7 @@ bool Board::is_out_of_range(const class Snake& snake) const
     return not(is_valid_x and is_valid_y);
 };
 
-void Board::spaw_fruit(const class Snake& snake)
+void Board::spawn_fruit(const class Snake& snake)
 {
     std::uniform_int_distribution<int> x_pos(0, height - 1);
     std::uniform_int_distribution<int> y_pos(0, width - 1);
@@ -28,3 +28,9 @@ void Board::spaw_fruit(const class Snake& snake)
     } while (snake.is_position_occupied(candidate));
     fruit = candidate;
 }
+
+int Board::get_height() const { return height; }
+
+int Board::get_width() const { return width; }
+
+struct Position Board::get_fruit() const { return fruit; }
