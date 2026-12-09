@@ -44,7 +44,7 @@ bool Snake::is_position_occupied(struct Position pos) const
     return false;
 }
 
-void Snake::move(enum Direction nex_direction)
+void Snake::move(bool can_grow)
 {
     using enum Direction;
     auto moving = [&](struct Position next_pos)-> void
@@ -54,12 +54,12 @@ void Snake::move(enum Direction nex_direction)
         for (std::size_t i = 0; i < size; ++i)
         {
             current_pos = body[i];
-            body[i] += next_pos;
+            body[i] = next_pos;
             next_pos = current_pos;
         }
-        current_direction = nex_direction;
     };
-    switch (nex_direction)
+    struct Position tail_position = body.back();
+    switch (current_direction)
     {
         case NONE: break;
         case UP: moving({body.front().x - 1, body.front().y});
@@ -72,6 +72,34 @@ void Snake::move(enum Direction nex_direction)
             break;
         default: break;
     }
+    if (can_grow) increment_long(tail_position);
 }
 
 Direction Snake::get_current_direction() const { return current_direction; }
+
+std::vector<struct Position> Snake::get_body() const
+{
+    std::vector<struct Position> body;
+    for (int i = 1; i < this->body.size(); i++)
+        body.push_back(this->body[i]);
+    return body;
+}
+
+void Snake::set_current_direction(Direction new_direction)
+{
+    current_direction = new_direction;
+}
+
+struct Position Snake::get_next_head_pos() const
+{
+    using enum Direction;
+    struct Position head = body.front();
+    switch (current_direction)
+    {
+        case UP: return {head.x - 1, head.y};
+        case LEFT: return {head.x, head.y - 1};
+        case DOWN: return {head.x + 1, head.y};
+        case RIGHT: return {head.x, head.y + 1};
+        default: return {-1, -1};
+    }
+}
