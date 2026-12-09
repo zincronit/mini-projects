@@ -30,7 +30,7 @@ enum class Direction
     RIGHT
 };
 
-enum class Input_action
+enum class InputAction
 {
     NONE,
     MOVE_UP,
