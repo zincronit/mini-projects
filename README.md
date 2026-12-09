@@ -6,7 +6,7 @@ A collection of standalone mini-projects built across different programming lang
 
 | Project | Implementation | Language / Stack | Description | Status |
 | :--- | :--- | :--- | :--- | :--- |
-| **Snake Game** | [`snake-cpp`](./snake-game/snake-cpp) | `C++26`, `ncurses`, `CMake` | Terminal-based Snake game using OOP, RAII, and ncurses rendering. | In Progress |
+| **Snake Game** | [`snake-cpp`](./snake-game/snake-cpp) | `C++23`, `ncurses`, `CMake` | Terminal-based Snake game using OOP, RAII, and ncurses rendering. | In Progress |
 | **Snake Game** | `snake-c` *(Upcoming)* | `C17`, `ncurses`, `Make` | Low-level C port featuring manual memory management and function-pointer structs. | Planned |
 
 ## Repository Structure
