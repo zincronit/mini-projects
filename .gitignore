@@ -1,4 +1,2 @@
 build/
-*/build/
-*/cmake-build-*/
-*/.idea/
+.idea/
