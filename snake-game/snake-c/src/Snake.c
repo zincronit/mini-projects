@@ -5,12 +5,9 @@
 #include "Snake.h"
 #define INCREASE 5
 
-static Position get_head_pos(const Snake* self)
+Position get_head_pos(const Snake* self)
 {
-    Position head_pos;
-    head_pos.x = self->body->x;
-    head_pos.y = self->body->y;
-    return head_pos;
+    return (Position){self->body->x, self->body->y};
 }
 
 static void append_capacity(Snake* self)
@@ -34,6 +31,32 @@ static void move_to(Snake* self, Position next_position)
     }
 }
 
+static void increment_long(Snake* self, const Position position)
+{
+    if (self->body_size >= self->capacity)
+        append_capacity(self);
+    *(self->body + self->body_size) = position;
+    self->body_size++;
+}
+
+void snake_constructor(Snake* self, Position initial_pos)
+{
+    self->capacity = 0;
+    self->body_size = 3;
+    self->body = nullptr;
+    append_capacity(self);
+    *(self->body) = (Position){initial_pos.x, initial_pos.y};
+    *(self->body + 1) = (Position){initial_pos.x, initial_pos.y - 1};
+    *(self->body + 2) = (Position){initial_pos.x, initial_pos.y - 2};
+    self->current_direction = DIR_NONE;
+}
+
+void snake_destructor(Snake* self)
+{
+    free(self->body);
+    self->body = NULL;
+}
+
 bool has_self_collision(const Snake* self)
 {
     Position* end = self->body + self->body_size;
@@ -46,15 +69,7 @@ bool has_self_collision(const Snake* self)
 }
 
 
-void increment_long(Snake* self, const Position position)
-{
-    self->body_size++;
-    if (self->body_size >= self->capacity)
-        append_capacity(self);
-    *(self->body + self->body_size - 1) = position;
-}
-
-void move(Snake* self, bool can_grow)
+void snake_move(Snake* self, bool can_grow)
 {
     Position tail_pos = *(self->body + self->body_size - 1);
     Position head = get_head_pos(self);
@@ -70,4 +85,27 @@ void move(Snake* self, bool can_grow)
         case DIR_RIGHT: move_to(self, (Position){head.x, head.y + 1});
     }
     if (can_grow) increment_long(self, tail_pos);
+}
+
+bool is_position_occupied(const Snake* self, Position pos)
+{
+    Position* end = self->body + self->body_size;
+    for (Position* current = self->body; current < end; current++)
+    {
+        if (has_same_position(*current, pos)) return true;
+    }
+    return false;
+}
+
+Position get_next_head_pos(const Snake* snake)
+{
+    Position head_pos = get_head_pos(snake);
+    switch (snake->current_direction)
+    {
+        case DIR_UP: return (Position){head_pos.x - 1, head_pos.y};
+        case DIR_LEFT: return (Position){head_pos.x, head_pos.y - 1};
+        case DIR_DOWN: return (Position){head_pos.x + 1, head_pos.y};
+        case DIR_RIGHT: return (Position){head_pos.x, head_pos.y + 1};
+        default: return (Position){-1, -1};
+    }
 }
