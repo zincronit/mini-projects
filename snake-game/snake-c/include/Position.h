@@ -11,9 +11,10 @@ typedef struct
     int y;
 } Position;
 
-bool has_same_position(const Position*, const Position*);
-
-Position append_position(const Position*, const Position*);
+static inline bool has_same_position(const Position self, const Position other)
+{
+    return self.x == other.x && self.y == other.y;
+}
 
 typedef enum
 {
